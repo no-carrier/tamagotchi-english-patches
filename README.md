@@ -102,4 +102,10 @@ English patches and web patcher by **NO CARRIER**.
 
 Thanks to **Gunther**, whose P1/P2 ROM patcher inspired this project, to [WavieGotchi](https://github.com/WavieGotchi/TamaNest) for TamaNest, and to Jean-Christophe Rona and contributors for [TamaLIB](https://github.com/jcrona/tamalib) and [TamaTool](https://github.com/jcrona/tamatool). ChatGPT assisted with ROM analysis, lettering, patch generation and emulator testing.
 
+## License
+
+The [MIT License](LICENSE) covers the original patcher code, documentation and original contributions to the IPS patches in this repository. If you redistribute copies or substantial portions of this work, include the copyright and license notices.
+
+Bandai and other rights holders retain their rights to the original firmware, game graphics, trademarks and other third-party material, including material shown in the comparison images. This license grants no rights to that material.
+
 This is an independent fan project unaffiliated with Bandai.

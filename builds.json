@@ -1,0 +1,20 @@
+{
+  "Morino": {
+    "build": "Morino-English",
+    "source": "a956dcf287a58396f60332434184e10099e257f83610368bc8ab24d59a9d0d7e",
+    "output": "820bf91e0bbba8e5a7557f5a1957b279f9f54fe41bba5340490f130a7155db0c",
+    "patch": "904bbbf0cdb6ca0a6964d2a4e56f7bf9537fbbc99a5e9a01068d4d56bce0f334"
+  },
+  "Umino": {
+    "build": "Umino-English",
+    "source": "9142d58924afe0e122b446c605157f5ba99826c546daf949ebc57438384f9342",
+    "output": "f7e219044a1b201126c572059528e6fcb2c334ac97dbf4bcfc18e026d5d1eff4",
+    "patch": "5424ea390d5df5958c9bbe8a335319409159ee7574728db821cf703c6157025f"
+  },
+  "Angel": {
+    "build": "Angel-English",
+    "source": "ca00d3bfcf854cd6fc5a7d7dbf991f72cd5419a91cdd010f88d354e1bdccd2f2",
+    "output": "d52f004fc1e985b2ffd90efd4bc9468afdb231d57af9592d55436b1600b51cbf",
+    "patch": "47cf8da932c0f1bd9aa84af646d81b521db5775452d603c7d41da22c913f0d8d"
+  }
+}

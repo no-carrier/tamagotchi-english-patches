@@ -26,8 +26,10 @@ def main():
     patch = (ROOT / "patches" / (stem + ".ips")).read_bytes()
     if digest(patch) != build["patch"]:
         parser.error("Patch checksum mismatch.")
-    # These three patches use only literal IPS records, with no resize or RLE.
+    # These six patches use only literal IPS records, with no resize or RLE.
     result = bytearray(original)
+    if not patch.startswith(b"PATCH") or not patch.endswith(b"EOF"):
+        parser.error("Invalid IPS file.")
     pos = 5
     while patch[pos:pos+3] != b"EOF":
         offset = int.from_bytes(patch[pos:pos+3], "big")
@@ -37,7 +39,7 @@ def main():
             parser.error("Invalid IPS record.")
         result[offset:offset+size] = patch[pos:pos+size]
         pos += size
-    if digest(result) != build["output"]:
+    if pos != len(patch)-3 or digest(result) != build["output"]:
         parser.error("Output checksum mismatch.")
     target = args.output or args.source.with_name(stem + ".bin")
     with target.open("xb") as output:

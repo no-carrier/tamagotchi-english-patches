@@ -1,111 +1,87 @@
 # Tamagotchi English menu patches
 
-Play **Morino (Forest)**, **Umino (Ocean)** and **Angelgotch (Angel)** in English on [TamaNest](https://github.com/WavieGotchi/TamaNest). All three patches work with the original Japanese ROMs and keep the Japanese characters and gameplay intact.
+English menus for six vintage Japanese Tamagotchi releases. Start with an original Japanese 16 KB ROM. The patcher identifies the model by SHA-256, applies its IPS patch locally and verifies the English copy before downloading it. Your original file stays unchanged.
 
-[**Open the English ROM patcher →**](https://www.no-carrier.com/tamagotchi/)
+**[Open the web patcher](https://www.no-carrier.com/tamagotchi/)** · [Download the offline patcher](tamagotchi/index.html) · [Check ROM and patch hashes](builds.json)
+
+| Model | IPS download | Compare screens | Selected labels |
+| --- | --- | --- | --- |
+| Angelgotch | [Angel](patches/Angel-English.ips) | [Angel screens](images/Angel-Menu-Comparison.png) | DEEDS, HUNGRY, EFFORT, PIE, CANDY, AP, YR |
+| Morino (Forest) | [Morino](patches/Morino-English.ips) | [Morino screens](images/Morino-Menu-Comparison.png) | HUNGRY, HAPPY, SIZE, YR |
+| Umino (Ocean) | [Umino](patches/Umino-English.ips) | [Umino screens](images/Umino-Menu-Comparison.png) | QUALITY, HUNGRY, HAPPY, DISCIPLINE, MEAL, SNACK |
+| Mothra | [Mothra](patches/Mothra-English.ips) | [Mothra screens](images/Mothra-Menu-Comparison.png) | HUNGRY, HAPPY, JUSTICE, MEAL, SNACK |
+| Genjintch | [Genjintch](patches/Genjintch-English.ips) | [Genjintch screens](images/Genjintch-Menu-Comparison.png) | HUNGRY, HAPPY, EVOLVE, MEAL, SNACK |
+| TamaOtch | [TamaOtch](patches/TamaOtch-English.ips) | [TamaOtch screens](images/TamaOtch-Menu-Comparison.png) | DISCIPLINE, HUNGRY, HAPPY, PRACTICE, MAIL, AD-LIB, DANCE, ACT |
 
 ## Play on TamaNest
 
-1. Back up the `saves/` folder on your microSD card. If you're using an older version of TamaNest, follow the [update instructions](https://github.com/WavieGotchi/TamaNest).
-2. Extract your original Japanese `.bin` file if it's zipped. Each supported ROM is 16 KB (16,384 bytes).
-3. Drop the file into the [web patcher](https://www.no-carrier.com/tamagotchi/). It checks the SHA-256 checksum, identifies the model and downloads an English copy. Your ROM stays on your device and the original file is unchanged.
-4. Copy the downloaded `.bin` file to the `roms/` folder on your microSD card. The `.ips` file is only for manual patching.
-5. Start TamaNest and choose your game under **CLASSIC TMGC**.
+1. Back up the microSD card’s `saves/` folder. Extract the Japanese `.bin` if it’s in a ZIP.
+2. Choose or drop one original file in the [patcher](https://www.no-carrier.com/tamagotchi/). To update an older English copy, start again from the Japanese original.
+3. Copy the downloaded English `.bin` to `roms/` on the card. Choose the game under **CLASSIC TMGC**.
+4. If the game appears as **MOD**, you can use an `_EN.bin` filename such as `TamagotchiMorino_EN.bin` for the **EN** label. See the [TamaNest guide](https://github.com/WavieGotchi/TamaNest) for current controls and beta patch support.
 
-**Seeing MOD instead of EN?** Both labels are normal. TamaNest uses the filename to label patched games. You can keep the downloaded name or use the `_EN.bin` naming convention below.
+## Patch offline
 
-| Game | Patcher download | Optional name for EN |
-| --- | --- | --- |
-| Morino | `Morino-English.bin` | `TamagotchiMorino_EN.bin` |
-| Umino | `Umino-English.bin` | `TamagotchiUmino_EN.bin` |
-| Angelgotch | `Angel-English.bin` | `TamagotchiAngel_EN.bin` |
-
-All three translations have been tested on TamaNest. TamaNest lists English patch support as beta. Full life cycles and original Bandai hardware remain unverified.
-
-## IPS downloads and translated menus
-
-| Device | IPS patch | Japanese / English comparison | Changes |
-| --- | --- | --- | --- |
-| Morino (Forest) | [Download IPS](patches/Morino-English.ips) | [Morino screens](images/Morino-Menu-Comparison.png) | HUNGER, MOOD, ON, OFF, SIZE, YR |
-| Umino (Ocean) | [Download IPS](patches/Umino-English.ips) | [Umino screens](images/Umino-Menu-Comparison.png) | MEAL, SNACK, HUNGER, MOOD, MANNERS, H2O, ON, OFF, YR, BATT |
-| Angel | [Download IPS](patches/Angel-English.ips) | [Angel screens](images/Angel-Menu-Comparison.png) | DEEDS, HUNGER, EFFORT, PIE, CHOCO, ON, OFF, D |
-
-## Other ways to patch
-
-**Offline browser** · Download [index.html](tamagotchi/index.html) using **Download raw file** on GitHub. Open it in a modern browser. All three patches are included.
-
-**IPS** · Download the matching patch above and apply it once to a copy of your original Japanese dump. Check the SHA-256 in [builds.json](builds.json) to confirm the revision. On macOS, run `shasum -a 256 "your-file.bin"`.
-
-**Python 3** · From the repository directory, run the following command with your own input path.
+- **Browser** — Open [index.html](tamagotchi/index.html) on GitHub, choose **Download raw file**, then open the saved file in a modern browser. It contains all six patches.
+- **IPS** — Use an IPS utility to apply the matching patch once to a copy of the Japanese ROM. The [manifest](builds.json) lists SHA-256 hashes for the Japanese source, the IPS patch and the English output.
+- **Python 3** — Download the repository and run the following command from its top folder. The script verifies all three hashes and writes a new file beside the original. Use `-o` to specify a new output path.
 
 ```sh
 python3 apply.py "/path/to/TamagotchiMorino.bin"
 ```
 
-The script uses only the standard library. It identifies all three models, checks the source, patch and output hashes, and writes a new file beside the input. Use `-o` to choose a different destination.
+## Japanese and English screens
 
-## Japanese and English menus
+The comparisons pair Japanese screens on the left with English screens on the right. **ROM graphics** rows group related symbols for reference. Some rare displays were captured by calling the drawing routine directly.
 
-The Japanese screens are on the left. The English screens are on the right. Rows labeled **ROM graphics** group symbols for reference.
+### Angelgotch
+
+The English Angel uses DEEDS and EFFORT for two different meters. CANDY follows the US menu wording for チョコ. AP and YR follow the same reference. The Japanese game still determines when age and power change. The original “Thanks!” message remains intact.
+
+![Angelgotch menu comparison](images/Angel-Menu-Comparison.png)
 
 ### Morino
 
-The food menu uses pictures. The SIZE capture comes from a temporary build that unlocks the adult Kabutotchi screen early. The downloadable patch keeps the original unlock condition.
+Food choices use pictures. The adult SIZE screen was captured with a temporary test build. The downloadable patch keeps the original unlock condition.
 
-![Morino Japanese and English screens](images/Morino-Menu-Comparison.png)
+![Morino menu comparison](images/Morino-Menu-Comparison.png)
 
 ### Umino
 
-H2O shows water quality. The low-battery routine was triggered directly to verify BATT.
+QUALITY measures water quality. DISCIPLINE fills all 32 columns above its meter. The low-battery lettering was checked by calling its routine directly.
 
-![Umino Japanese and English screens](images/Umino-Menu-Comparison.png)
+![Umino menu comparison](images/Umino-Menu-Comparison.png)
 
-### Angel
+### Mothra
 
-D counts days. TP is the original power indicator. CHOCO means chocolate. The farewell routine was triggered directly to check the original “Thanks!” message.
+せいぎ means justice. The JUSTICE meter keeps that theme. D counts days and the original t indicates tons.
 
-![Angel Japanese and English screens](images/Angel-Menu-Comparison.png)
+![Mothra menu comparison](images/Mothra-Menu-Comparison.png)
 
-## How the translations were made
+### Genjintch
 
-### Locate the lettering
+EVOLVE labels the evolution meter (しんか). D counts days and kg replaces キロ. Both this sheet and Mothra’s show the battery lettering drawn in isolation.
 
-The starting point was the Japanese-to-English data in Gunther’s P1/P2 ROM patcher. Its before-and-after bytes provided examples of Japanese kana, English lettering, and menu terminology. The three later models use the Epson E0C6S48 and store text at different addresses. The P1/P2 patches served as references. Each new patch was built directly against its own Japanese dump.
+![Genjintch menu comparison](images/Genjintch-Menu-Comparison.png)
 
-In these dumps, a 12-bit instruction occupies a big-endian 16-bit word. Many graphics appear as runs of LBPX instructions ending in RETD. Their low bytes encode vertical columns of eight pixels. TamaTool's sprite export and a small custom decoder made those columns visible. For example, the eight columns for お in Morino are `00 64 94 7E 14 94 62 04`.
+### TamaOtch
 
-### Trace the menu and fit English into 32 pixels
+PRACTICE tracks rehearsal progress across AD-LIB, DANCE and ACT. Scroll past MEAL and SNACK to find MAIL, a fan letter. The alternate greeting was triggered in a temporary build. The retirement and battery rows show isolated graphics.
 
-A headless harness using [TamaLIB](https://github.com/jcrona/tamalib) simulated button presses, logged instruction addresses and captured LCD pixels. This connected the visible words with the code that selects and draws them. Shared kana made a simple letter-for-letter swap unreliable. English labels were drawn as pixel columns and split into reusable pieces.
+![TamaOtch menu comparison](images/TamaOtch-Menu-Comparison.png)
 
-The addresses below are **hexadecimal byte offsets in the input files**. Divide by two to get the corresponding CPU word addresses.
+## How the patches work
 
-| Device | Implementation |
-| --- | --- |
-| Morino | Reused eight graphics slots at `0x3C80–0x3CFF`. Reordered the tile IDs for hunger, mood and lights at `0x1162`, `0x116E`, `0x13B4` and `0x13BC`. Replaced the size and age graphics at `0x3D60` and `0x3E10`. |
-| Umino | Reworked the text drawing routine at `0x3BDA` and added a jump table at `0x29C0` for variable-width fragments. For example, MANNERS uses M + ANN + ER + S. HUNGER reuses ER. This made room for the full P1/P2 wording. |
-| Angel | Replaced selected graphics in the table beginning at `0x3A00` and changed five menu selection bytes. The original TP indicator and Thanks! message remain intact. D means days and CHOCO means chocolate. |
+The ROMs store many labels as instructions that draw eight-pixel columns. TamaTool graphics exports helped locate the shapes. A headless TamaLIB harness replayed button presses and traced the instructions behind each screen. That made it possible to identify shared graphics and check the space available for English lettering on a 32 × 16 LCD.
 
-### Build and verify
+Angel and Morino reuse graphics slots. Umino shares letters between menus. Mothra and Genjintch pack whole labels into a shared drawing area. TamaOtch builds words from reusable letter routines, including letters shared by the greeting and light switch.
 
-Each IPS file was generated by comparing the Japanese and translated bytes, grouping nearby edits into literal IPS records. Reapplying all three patches produced byte-for-byte matches with the English ROMs. The English images also passed a TamaTool graphics export and unchanged reimport check.
-
-| Device | IPS records | Bytes changed in ROM | IPS size |
-| --- | ---: | ---: | ---: |
-| Morino | 7 | 92 | 242 bytes |
-| Umino | 12 | 218 | 396 bytes |
-| Angel | 15 | 135 | 352 bytes |
+Each IPS stores the differences between an original dump and its English build. The browser and Python patchers were checked against all six expected outputs. The menu checks used TamaLIB. Full life cycles, physical hardware and these exact revisions on TamaNest still need testing.
 
 ## Credits
 
-English patches and web patcher by **NO CARRIER**.
+English patches and web patcher by **NO CARRIER**. Thanks to **Gunther** for the P1/P2 ROM patcher that inspired this project, Jean-Christophe Rona and contributors for [TamaLIB](https://github.com/jcrona/tamalib) and [TamaTool](https://github.com/jcrona/tamatool), and [WavieGotchi](https://github.com/WavieGotchi/TamaNest) for TamaNest. The [Bladeagotchi instructions](https://bladesplace.id.au/bladeagotchi/tamaotch/tamaotch-instructions.html) helped identify TamaOtch’s rehearsal and fan mail screens. ChatGPT assisted with ROM analysis, lettering, patch generation and emulator testing.
 
-Thanks to **Gunther**, whose P1/P2 ROM patcher inspired this project, to [WavieGotchi](https://github.com/WavieGotchi/TamaNest) for TamaNest, and to Jean-Christophe Rona and contributors for [TamaLIB](https://github.com/jcrona/tamalib) and [TamaTool](https://github.com/jcrona/tamatool). ChatGPT assisted with ROM analysis, lettering, patch generation and emulator testing.
+The [MIT License](LICENSE) covers original code, documentation and original contributions to the patches. Original firmware, graphics, trademarks and other third-party material remain the property of their respective owners.
 
-## License
-
-The [MIT License](LICENSE) covers the original patcher code, documentation and original contributions to the IPS patches in this repository. If you redistribute copies or substantial portions of this work, include the copyright and license notices.
-
-Bandai and other rights holders retain their rights to the original firmware, game graphics, trademarks and other third-party material, including material shown in the comparison images. This license grants no rights to that material.
-
-This is an independent fan project unaffiliated with Bandai.
+Independent fan project unaffiliated with Bandai.
